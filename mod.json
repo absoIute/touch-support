@@ -1,0 +1,14 @@
+{
+    "geode": "6.0.0-alpha.1",
+    "gd": {
+        "mac": "2.2081"
+    },
+    "id": "absolllute.touch-support",
+    "name": "touch-support",
+    "version": "v1.0.0",
+    "developer": "Absolute",
+    "description": "",
+    "dependencies": {
+        "geode.node-ids": ">=v1.23.3"
+    }
+}
