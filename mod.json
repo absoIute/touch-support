@@ -7,5 +7,6 @@
     "name": "Touch Support",
     "version": "1.0.0",
     "developer": "Absolute",
-    "description": "Adding touch support to desktop"
+    "description": "Adding touch support to desktop",
+    "tags": ["enhancement", "offline", "interface", "universal"]
 }
