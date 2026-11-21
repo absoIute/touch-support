@@ -10,7 +10,12 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 project(touch-support VERSION 1.0.0)
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp src/*.mm)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
+if (APPLE)
+    file(GLOB_RECURSE OBJC_SOURCES CONFIGURE_DEPENDS src/*.mm)
+    list(APPEND SOURCES ${OBJC_SOURCES})
+endif()
+
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
 if (NOT DEFINED ENV{GEODE_SDK})
@@ -22,3 +27,7 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 setup_geode_mod(${PROJECT_NAME})
+
+if (APPLE)
+    set_source_files_properties(${OBJC_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+endif()
