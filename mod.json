@@ -1,14 +1,11 @@
 {
-    "geode": "6.0.0-alpha.1",
+    "geode": "6.0.0-beta.1",
     "gd": {
-        "mac": "2.2081"
+        "mac": "2.2091"
     },
     "id": "absolllute.touch-support",
-    "name": "touch-support",
-    "version": "v1.0.0",
+    "name": "Touch Support",
+    "version": "1.0.0",
     "developer": "Absolute",
-    "description": "",
-    "dependencies": {
-        "geode.node-ids": ">=v1.23.3"
-    }
+    "description": "Adding touch support to desktop"
 }
