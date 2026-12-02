@@ -12,11 +12,14 @@ project(touch-support VERSION 1.0.0)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
 if (APPLE)
-    file(GLOB_RECURSE OBJC_SOURCES CONFIGURE_DEPENDS src/*.mm)
-    list(APPEND SOURCES ${OBJC_SOURCES})
+    file(GLOB_RECURSE PLATFORM_SOURCES CONFIGURE_DEPENDS src/platform/mac/*.cpp)
+    file(GLOB_RECURSE OBJC_SOURCES CONFIGURE_DEPENDS src/platform/mac/*.mm)
+    list(APPEND SOURCES ${PLATFORM_SOURCES} ${OBJC_SOURCES})
 endif()
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
+
+target_include_directories(${PROJECT_NAME} PRIVATE src/)
 
 if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")

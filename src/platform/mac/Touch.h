@@ -1,5 +1,4 @@
 #import <AppKit/AppKit.h>
-#include <Geode/Geode.hpp>
 
 @interface TouchBridge : NSGestureRecognizer
 {

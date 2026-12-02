@@ -1,23 +1,8 @@
-#import "touch.h"
+#include <Geode/cocos/platform/mac/CCEGLView.h>
+#include "TouchEvents.h"
+#import "Touch.h"
 
 using namespace geode::prelude;
-
-namespace
-{
-    constexpr std::size_t MAX_TOUCHES = 5;
-
-    template <std::size_t N>
-    struct TouchEvent
-    {
-        std::array<int, N> id;
-        std::array<float, N> x;
-        std::array<float, N> y;
-
-        constexpr auto size() const { return N; }
-    };
-
-    using TouchFunc = void (CCEGLViewProtocol::*)(int, int*, float*, float*, double);
-}
 
 @implementation TouchBridge
 - (instancetype)init
@@ -30,13 +15,13 @@ namespace
     return self;
 }
 
-- (void)forward:(NSEvent*)e phase:(NSTouchPhase)phase func:(TouchFunc)func
+- (void)forward:(NSEvent*)e phase:(NSTouchPhase)phase func:(touch::Func)func
 {
     NSView* app_view = [self view];
     CCSize frame = CCEGLView::get()->getFrameSize();
     NSSize bounds = app_view.bounds.size;
 
-    TouchEvent<MAX_TOUCHES> events;
+    touch::Events<> events;
     NSSet<NSTouch*>* touches = [e touchesMatchingPhase:phase inView:app_view];
     auto count = std::min(events.size(), static_cast<std::size_t>(touches.count));
 
