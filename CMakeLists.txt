@@ -15,6 +15,9 @@ if (APPLE)
     file(GLOB_RECURSE PLATFORM_SOURCES CONFIGURE_DEPENDS src/platform/mac/*.cpp)
     file(GLOB_RECURSE OBJC_SOURCES CONFIGURE_DEPENDS src/platform/mac/*.mm)
     list(APPEND SOURCES ${PLATFORM_SOURCES} ${OBJC_SOURCES})
+elseif(WIN32)
+    file(GLOB_RECURSE PLATFORM_SOURCES CONFIGURE_DEPENDS src/platform/win32/*.cpp)
+    list(APPEND SOURCES ${PLATFORM_SOURCES})
 endif()
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
@@ -30,6 +33,10 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 setup_geode_mod(${PROJECT_NAME})
+
+if (WIN32)
+    target_link_libraries(${PROJECT_NAME} comctl32)
+endif()
 
 if (APPLE)
     set_source_files_properties(${OBJC_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
