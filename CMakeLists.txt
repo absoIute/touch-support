@@ -11,18 +11,23 @@ set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 project(touch-support VERSION 1.0.0)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.cpp)
+list(FILTER SOURCES EXCLUDE REGEX "/src/platform/")
+
 if (APPLE)
-    file(GLOB_RECURSE PLATFORM_SOURCES CONFIGURE_DEPENDS src/platform/mac/*.cpp)
-    file(GLOB_RECURSE OBJC_SOURCES CONFIGURE_DEPENDS src/platform/mac/*.mm)
-    list(APPEND SOURCES ${PLATFORM_SOURCES} ${OBJC_SOURCES})
-elseif(WIN32)
-    file(GLOB_RECURSE PLATFORM_SOURCES CONFIGURE_DEPENDS src/platform/win32/*.cpp)
-    list(APPEND SOURCES ${PLATFORM_SOURCES})
+    set(PLATFORM_DIR src/platform/mac)
+    file(GLOB_RECURSE OBJC_SOURCES CONFIGURE_DEPENDS ${PLATFORM_DIR}/*.mm)
+elseif (WIN32)
+    set(PLATFORM_DIR src/platform/win32)
+else()
+    message(FATAL_ERROR "Unsupported platform: ${CMAKE_SYSTEM_NAME}")
 endif()
+
+file(GLOB_RECURSE PLATFORM_SOURCES CONFIGURE_DEPENDS ${PLATFORM_DIR}/*.cpp)
+list(APPEND SOURCES ${PLATFORM_SOURCES} ${OBJC_SOURCES})
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
-target_include_directories(${PROJECT_NAME} PRIVATE src/)
+target_include_directories(${PROJECT_NAME} PRIVATE src)
 
 if (NOT DEFINED ENV{GEODE_SDK})
     message(FATAL_ERROR "Unable to find Geode SDK! Please define GEODE_SDK environment variable to point to Geode")

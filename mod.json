@@ -1,12 +1,12 @@
 {
-    "geode": "6.0.0-beta.1",
+    "geode": "6.1.0",
     "gd": {
         "mac": "2.2091",
         "win": "2.2091"
     },
     "id": "absolllute.touch-support",
     "name": "Touch Support",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "developer": "Absolute",
     "description": "Adding touch support to desktop",
     "tags": ["enhancement", "offline", "interface", "universal"]

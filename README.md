@@ -4,11 +4,15 @@
 
 # Touch Support
 
-Adds touch screen support to Geometry Dash
+Adds touch support to Geometry Dash on desktop
 
-Currently touchscreen macs and Sidecar displays are supported
+## Windows Requirements
+- A touchscreen Windows device
 
-## Sidecar Requirements
-- A Mac on running macOS 27+
+## Mac Requirements
+- A touchscreen Mac or a supported Sidecar setup (see below)
+
+### Sidecar Requirements
+- A Mac running macOS 27+
 - An iPad running iPadOS 27+
 - Both are [supported devices](https://support.apple.com/en-gb/102597)
