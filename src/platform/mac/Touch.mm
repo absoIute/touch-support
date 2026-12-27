@@ -1,4 +1,5 @@
 #include <Geode/cocos/platform/mac/CCEGLView.h>
+#include <Geode/loader/Loader.hpp>
 #include "TouchEvents.h"
 #import "Touch.h"
 
@@ -50,8 +51,12 @@ using namespace geode::prelude;
             [m_ids removeObjectForKey:touch.identity];
     }
 
-    if (count)
-        (CCEGLView::get()->*func)(count, events.id.data(), events.x.data(), events.y.data(), e.timestamp);
+    if (!count)
+        return;
+
+    queueInMainThread([events, count, func, timestamp = e.timestamp]() mutable {
+        (CCEGLView::get()->*func)(count, events.id.data(), events.x.data(), events.y.data(), timestamp);
+    });
 }
 
 - (void)touchesBeganWithEvent:(NSEvent*)e
