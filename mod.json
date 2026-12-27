@@ -4,6 +4,11 @@
         "mac": "2.2091",
         "win": "2.2091"
     },
+    "links": {
+        "homepage": "https://absolllute.com",
+        "source": "https://github.com/absoIute/touch-support",
+        "community": "https://discord.gg/agMrcTkm9M"
+    },
     "id": "absolllute.touch-support",
     "name": "Touch Support",
     "version": "1.1.1",
