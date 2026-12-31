@@ -1,6 +1,5 @@
-#include <objc/runtime.h>
 #import "Touch.h"
-
+#include <objc/runtime.h>
 #include <Geode/Geode.hpp>
 
 $on_game(Loaded)

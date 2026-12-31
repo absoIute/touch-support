@@ -3,9 +3,6 @@
 #include "Touch.h"
 
 #include <cstddef>
-#include <span>
-#include <vector>
-
 #include <Windows.h>
 #include <winuser.h>
 #include <CommCtrl.h>

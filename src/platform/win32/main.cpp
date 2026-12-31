@@ -1,8 +1,6 @@
 #include <Geode/Geode.hpp>
-#include "Geode/cocos/platform/win32/CCEGLView.h"
-#include "Touch.h"
-
 #include <Geode/modify/CCEGLView.hpp>
+#include "Touch.h"
 
 using namespace geode::prelude;
 
